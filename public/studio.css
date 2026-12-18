@@ -1,0 +1,39 @@
+body{background:radial-gradient(ellipse at 70% 5%,#1b1833,transparent 60%),#0e0e19}
+section{box-shadow:0 18px 60px #05051240;isolation:isolate}
+article{padding:84px 5% 96px;pointer-events:none}
+article button{pointer-events:auto}
+#controls{position:absolute;top:18px;right:18px;display:flex;gap:6px}
+#controls button,#chips button,.demo button{border-radius:6px;background:#141229cd;border:1px solid #ffffff30;padding:8px 12px}
+#controls button:hover,#chips button:hover,.demo button:hover{border-color:#bcafff;color:white;background:#413576}
+#pet{width:11%;right:12%;bottom:14%;transition:scale .2s}
+#pet:hover{scale:1.06}
+#bubble:after{content:'';position:absolute;top:99%;left:45%;border:6px solid transparent;border-top-color:white}
+kbd{border:1px solid #241b5250;padding:1px 6px;border-radius:4px;margin-left:12px}
+summary{transition:padding .2s}
+summary:hover{padding-left:8px}
+details[open] summary:after{content:'−'}
+details[open] summary{color:#bdaeff}
+.demo{margin:0 0 24px 62px;padding:18px;background:#1b192c;border-radius:10px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.demo small{font-size:13px;color:#bdb7d2}
+.demo small:before{content:none}
+.demo input{display:block;width:190px;accent-color:#bfaaff;margin-top:10px}
+.demo button[aria-pressed=true]{background:#87e4cd;color:#101120}
+#week,#chips{display:flex;gap:4px;flex-wrap:wrap}
+#chips{margin-bottom:15px}
+#chips button{padding:6px 8px}
+dialog{width:min(560px,92%)}
+pre{font-size:15px}
+:focus-visible{outline:2px solid #d2b7ff;outline-offset:3px}
+@media(max-width:710px){
+article{padding:30px 6% 257px;background:linear-gradient(#16132d 30%,transparent 73%)}
+#controls{top:auto;bottom:10px;left:10px}
+#controls button{font-size:13px;padding:7px}
+#pet{width:19%;right:16%;bottom:10%}
+.demo{margin-left:0}
+.demo button{padding:7px}
+nav{gap:10px}
+}
+@media(prefers-reduced-motion:no-preference){
+dialog[open],details[open] .demo{animation:appear .25s ease-out}
+@keyframes appear{from{opacity:0;transform:translateY(9px)}}
+}
