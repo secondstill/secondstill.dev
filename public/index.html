@@ -1,16 +1,90 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>secondstill.dev — Balu</title>
-<style>
-*{box-sizing:border-box}body{background:#10101c;color:#f8f4ff;margin:auto;width:min(1080px,90%);font:16px system-ui}header,nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:22px}header{height:90px}a,button{color:inherit;text-decoration:none;cursor:pointer}button,input,nav,footer,small,.mono{font:14px monospace}button,input{background:none;border:none;padding:0;color:inherit}b,button:hover,a:hover,summary:hover{color:#c1adff}strong{font:bold 20px monospace;letter-spacing:-1px}section{position:relative;border-radius:18px;overflow:hidden;background:#211e46}canvas{width:100%;height:100%;position:absolute;image-rendering:pixelated}article{position:relative;padding:65px 5%;background:linear-gradient(90deg,#12112afb 3%,#181533e8 30%,transparent 72%)}h1{font-size:clamp(52px,6vw,82px);letter-spacing:-.07em;margin:18px 0 10px;line-height:1.06}p{color:#dedcea;line-height:1.6;max-width:395px;font-size:18px}small{color:#e0dafa}small:before{content:'● ';color:#69efc2}.cta{margin-top:15px;background:#c4b0ff;color:#19142e;padding:15px 19px;border-radius:8px;font-weight:bold}.cta:hover{background:white;color:#171129}#pet{position:absolute;bottom:13%;right:14%;width:13%;filter:drop-shadow(0 5px #110c32)}svg{display:block;width:100%}#bubble{position:absolute;bottom:108%;left:50%;transform:translateX(-50%);background:white;color:#242042;padding:9px;border-radius:6px;white-space:nowrap;font:bold 12px monospace}h2{font-size:28px;letter-spacing:-1px;margin:42px 0 20px}details,footer{border-top:1px solid #333248}summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:48px 23% 1fr auto;align-items:center;gap:14px;padding:22px 0;font-size:21px;font-weight:650}summary::-webkit-details-marker{display:none}summary:after{content:'+';color:#b9afde;font:24px monospace}details[open] summary:after{content:'−'}summary span{font:16px system-ui;color:#bcb9d1}i{font:24px monospace;color:#ffb695;background:#322235;border-radius:10px;text-align:center;padding:9px 0}details:nth-of-type(2) i{color:#bfa7ff;background:#282343}details:nth-of-type(3) i{color:#68e5c7;background:#153337}details p{max-width:720px;margin:0 0 26px 62px;font-size:16px}footer{padding:28px 0 50px;color:#b6b1cb}dialog{width:min(500px,90%);background:#171528;color:white;border:1px solid #686387;border-radius:12px;padding:24px}dialog::backdrop{background:#080815ad;backdrop-filter:blur(5px)}pre{white-space:pre-wrap;line-height:1.65;max-height:45vh;overflow:auto}input{outline:none;width:85%}form{border-top:1px solid #484359;padding-top:14px}
-@media(max-width:710px){nav{gap:12px}nav a:first-child{display:none}header{height:72px}strong{font-size:16px}article{padding:32px 6% 225px;background:linear-gradient(#16132d 25%,transparent 72%)}canvas{height:65%;bottom:0;width:160%;right:0}#pet{width:22%;bottom:8%;right:20%}summary{grid-template-columns:42px 1fr auto;gap:6px 14px}summary span{grid-area:2/2/3/3;font-size:14px}i{grid-row:span 2}details p{margin-left:0}p{font-size:16px}footer{font-size:12px}}
-</style><link rel="stylesheet" href="studio.css">
-<header><strong><b>&gt;_</b> secondstill<b>.dev</b></strong><nav><a href="#projects">Projects</a><button onclick="run('whoami')">About</button><a href="https://github.com/secondstill">GitHub</a></nav></header>
-<section aria-label="Pixel landscape"><canvas width="432" height="160" id="sky"></canvas><article><small>Kochi, India &nbsp; · &nbsp; <time></time></small><h1>Hey, I’m Balu<b>.</b></h1><p>I’m a software engineer in Kochi. I build local AI tools and explore financial markets with Rust.</p><button class="cta" onclick="run('help')">&gt;_ Open terminal <kbd>/</kbd></button></article>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Bala Murali Gautham · secondstill.dev</title>
+<meta name="description" content="Balu, a software engineer in Kochi building offline-first AI tools and learning Rust through market data.">
+<link rel="stylesheet" href="studio.css">
+<body id="top">
+<header><a href="/"><strong><b>&gt;_</b> secondstill<b>.dev</b></strong></a><nav><a href="#projects">Projects</a><a href="#experience">Work</a><a href="#about">About</a><a href="now.html">Now</a><a class="reach" href="#contact">Contact</a></nav></header>
+<section aria-label="Pixel landscape"><canvas width="432" height="160" id="sky"></canvas><article><small>Kochi, Kerala · India &nbsp; · &nbsp; <time></time></small><h1>Hey, I’m Balu<b>.</b></h1><p>I’m a software engineer building offline-first tools. Right now I’m learning Rust by studying how markets change.</p><button class="cta" onclick="run('help')">&gt;_ Open terminal <kbd>/</kbd></button></article>
 <div id="controls"><button id="scene" title="Change landscape">☼ Dusk</button><button id="sound" aria-pressed="false">♫ Sound off</button></div>
-<button id="pet" aria-label="Chat with the pixel bot"><span id="bubble">hello, world!</span><svg viewBox="0 0 18 18" shape-rendering="crispEdges"><path fill="#ab94ff" d="M3 0h2v2H3zm10 0h2v2h-2zM5 2h2v2h4V2h2v2h2v2h1v3h2v4h-2v-2h-1v3h-2v2h2v2h-5v-2h1v-2H7v2h1v2H3v-2h2v-2H3v-3H2v2H0V9h2V6h1V4h2Z"/><path fill="#15112d" d="M4 6h10v6H4z"/><path stroke="white" fill="none" d="m6 7 2 2-2 2m3-.5h3"/></svg></button></section>
-<h2 id="projects">What I’m building</h2>
-<details><summary><i>⌁</i>ArthaSky<span>A market radar written in Rust</span></summary><p>Can a tool tell when the market changes character? I’m starting with a command-line tool that calculates daily returns. The next step is tracking how much those returns fluctuate.</p><div class="demo"><label>Closing price <output id="price"></output><input id="quote" type="range" min="80" max="120" value="108"></label><div>Daily return <strong id="ret"></strong></div><small>Example · Previous close ₹100</small></div></details>
-<details><summary><i>◫</i>Quincy<span>Offline meeting notes that turn into tasks</span></summary><p>Quincy uses Whisper to transcribe meetings locally and Mistral to pull out action items. The team can go from a conversation to a task board while keeping audio on its own servers.</p><div class="demo"><div>“Balu, send the slides by Friday.”</div><button id="task">Show sample task</button><div id="result" hidden>☐ Send the slides · Balu · Friday</div></div></details>
-<details><summary><i>✳</i>Zelda<span>A voice-controlled habit tracker</span></summary><p>A little experiment in making a daily routine easier to record. I paired local speech recognition with a Flask backend and a React dashboard to track habits over time.</p><div class="demo"><div>Badminton · Sample week</div><div id="week"></div><output id="days"></output></div></details>
-<footer>Bala Murali Gautham<button onclick="run('play')">Play a game</button></footer>
-<dialog id="term"><div class="row"><b>secondstill ~</b><button onclick="term.close()">close ×</button></div><pre id="log"></pre><div id="chips"><button>whoami</button><button>projects</button><button>play</button><button>sky</button><button>help</button></div><form><b>$ </b><input autofocus placeholder="type help" aria-label="Terminal command" autocomplete="off"></form></dialog>
-<script src="app.js"></script></html>
+<button id="pet" aria-label="Play Bug Runner"><span id="bubble">play bug runner</span><svg viewBox="0 0 18 18" shape-rendering="crispEdges"><path fill="#ab94ff" d="M3 0h2v2H3zm10 0h2v2h-2zM5 2h2v2h4V2h2v2h2v2h1v3h2v4h-2v-2h-1v3h-2v2h2v2h-5v-2h1v-2H7v2h1v2H3v-2h2v-2H3v-3H2v2H0V9h2V6h1V4h2Z"/><path fill="#15112d" d="M4 6h10v6H4z"/><path stroke="white" fill="none" d="m6 7 2 2-2 2m3-.5h3"/></svg></button><div id="arcade" hidden>
+  <canvas id="track" tabindex="0" aria-label="Bug Runner. Jump with Space, up arrow or tap. P pauses. Escape exits."></canvas>
+  <div class="hud"><span id="score"></span><div><button id="pauseRun" hidden>Pause</button><button id="quitRun">Exit ×</button></div></div>
+  <div id="prompt" aria-live="polite"><h2 id="headline">Bug Runner</h2><div id="tip"></div><button id="go"></button></div>
+</div></section>
+<main>
+<h2 id="projects">Selected projects</h2>
+<details id="arthasky">
+  <summary><i aria-hidden="true">⌁</i>ArthaSky<span>Market regimes and volatility in Rust <em>In progress</em></span></summary>
+  <div class="story">
+    <h3>How much can a closing price hide?</h3>
+    <p>A quiet week and a wildly volatile one can end at the same price. I’m building ArthaSky to describe the path the market took and show which numbers support that description.</p>
+    <p>I’m learning Rust by writing the calculations myself. My first step is a command-line tool for daily returns. Start with two consecutive closing prices, divide the second by the first, then subtract one. The slider below shows that calculation on sample data.</p>
+    <div class="demo">
+      <label for="quote">Closing price <output id="price" for="quote">₹108</output></label>
+      <input id="quote" aria-label="Example closing price in rupees" type="range" min="80" max="120" value="108">
+      <div>Daily return <strong id="ret">+8%</strong></div>
+      <small>Example · Previous close ₹100</small>
+    </div>
+    <h3>What I want to test next</h3>
+    <p>I want to compare the volatility implied by India VIX with estimates from Nifty 50 returns. I plan to use GARCH(1,1) to model changing volatility, a hidden Markov model to identify market regimes, and the Hurst exponent to look for persistence across time scales.</p>
+    <p>The test I care about is whether a label like “high volatility” still makes sense when I change the time window. I want readers to be able to check that for themselves.</p>
+  </div>
+</details>
+<details id="quincy">
+  <summary><i aria-hidden="true">◫</i>Quincy<span>Meetings, tasks and document search on a local network</span></summary>
+  <div class="story">
+    <h3>What happens after “I’ll take care of it”?</h3>
+    <p>Someone volunteers for a task, the meeting ends, and the only record of the promise is an hour of audio. I led development of Quincy as my final-year project so teams could turn those conversations into tasks while keeping recordings and documents on their own network.</p>
+    <p>Whisper transcribes the meeting locally. Mistral extracts action items from the transcript. I used LangGraph and LangChain to pass the meeting context between these steps. A FastAPI backend connects the React workspace to PostgreSQL.</p>
+    <div class="demo">
+      <div>“Balu, send the slides by Friday.”</div>
+      <button id="task" aria-controls="result" aria-expanded="false">Show sample task</button>
+      <div id="result" hidden>☐ Send the slides · Balu · Friday</div>
+    </div>
+    <h3>Finding the context behind a task</h3>
+    <p>I also built a search pipeline for the team’s documents. It compares a question with indexed passages using vector embeddings, then gives the closest matches to the local model as context for its answer.</p>
+    <p class="credit">Quincy received software copyright registration from the Government of India.</p>
+  </div>
+</details>
+
+<h2 id="experience">Work experience</h2>
+<div class="entry">
+  <div><h3>Vishnu Namboothiri Group</h3><div class="meta">IT Executive · August 2026 – November 2026</div></div>
+  <div>
+    <p>Working under the IT Manager, I helped maintain network-attached storage (NAS), CCTV systems and internet connectivity across four manufacturing plants and two cold stores. I also serviced laptops, provided day-to-day technical support for staff and supported SAP Business One workflows.</p>
+    <p style="margin-top:16px">In a −18°C cold store, a warehouse scanner still has to work without a network. I built and rolled out <strong>Loading Buddy</strong> to track stock from incoming bins to export containers. It saved scans locally and cut container dispatch time by 50%.</p>
+  </div>
+</div>
+<div class="entry">
+  <div><h3>Arca AI</h3><div class="meta">AI Engineer Intern · May–Nov 2025</div></div>
+  <p>I worked on Malayalam speech recognition in hospital consultations, filtering background noise and checking transcripts against clinical notes. I also built <strong>Zelda</strong>, an internal voice assistant that ran Whisper and Llama 3.2 locally.</p>
+</div>
+
+<h2 id="about">A bit about me</h2>
+<div class="entry bio">
+  <div><h3>Bala Murali Gautham</h3><div class="meta">Kochi, Kerala · India</div></div>
+  <div>
+    <p>I’m Balu. I like following a problem from the place it happens to the code that solves it. Working in clinics and warehouses made me picky about what software can still do when the internet drops.</p>
+    <p>I graduated from Muthoot Institute of Technology and Science in 2026 with a B.Tech in Artificial Intelligence and Data Science, first class with distinction (8.78/10). I chaired the student council, helped run the FOSS club and handled events with the Media Club.</p>
+    <p>The name <strong>secondstill</strong> stuck from my photography days. These days I box, grow food at home and keep an eye on our 5 kW rooftop solar system. By 40, I’d love to be running a small café.</p>
+    <a class="read" href="now.html">What I’m up to now</a>
+  </div>
+</div>
+<h2 id="contact" tabindex="-1">Contact me</h2>
+<div class="entry contact">
+  <div>
+    <h3>Bala Murali Gautham</h3>
+    <div class="meta">Kochi, Kerala · UTC+5:30</div>
+  </div>
+  <div>
+    <p>Have a role in mind, a question about ArthaSky, or a project we could build together? Drop me a line.</p>
+    <div class="mailbox">
+      <a id="mail" href="mailto:balu@secondstill.dev">balu@secondstill.dev</a>
+      <button id="copyMail" type="button" aria-live="polite">Copy email</button>
+    </div>
+    <div class="profiles"><a href="https://github.com/secondstill">GitHub</a><a href="https://www.linkedin.com/in/b-m-g/">LinkedIn</a></div>
+  </div>
+</div>
+</main>
+<footer><a href="https://github.com/secondstill">GitHub</a><button onclick="run('play')">Play Bug Runner</button><a href="#top">Back to top</a></footer>
+<dialog id="term"><div class="row"><b>secondstill ~</b><button onclick="term.close()">close ×</button></div><pre id="log"></pre><div id="chips"><button>whoami</button><button>contact</button><button>projects</button><button>play</button><button>sky</button><button>now</button><button>help</button></div><form><b>$ </b><input autofocus placeholder="type help" aria-label="Terminal command" autocomplete="off"></form></dialog>
+<script src="app.js"></script><script src="runner.js"></script></body></html>

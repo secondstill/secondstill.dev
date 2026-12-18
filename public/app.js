@@ -20,12 +20,11 @@ for(let x=320;x<432;x++){let y=Math.floor(138+Math.max(0,352-x)*.58+Math.sin(x/5
 still=c.getImageData(0,0,432,160)
 }
 paint()
-let taps=0;pet.onclick=()=>{bubble.textContent=['beep boop!','rust is fun','try “play”','+1 friend ♡'][taps++%4];tone(660+taps*55);if(!reduced.matches)pet.animate([{transform:'translateY(-14px)'},{transform:'none'}],350)}
 function clock(){document.querySelector('time').textContent=new Date().toLocaleTimeString('en-US',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit'})}clock();setInterval(clock,10000)
-let target=0,input=document.querySelector('input');
-function run(s){if(!term.open){log.textContent='';target=0;term.showModal()}if(s==='sky'){scene.click();term.close();return}let msg={help:'sky      Change the landscape\nwhoami   About Balu\nprojects Jump to my work\nplay     Guess a number\nclear    Clear screen\nexit     Close terminal',whoami:'I’m Bala Murali Gautham, aka secondstill. I’m based in Kochi, Kerala. I studied AI and data science and worked on Malayalam speech recognition at ARCA AI. These days I’m learning Rust. Off screen, I play badminton.'}[s];
-if(s==='projects'){term.close();document.querySelector('#projects').scrollIntoView();return}if(s==='exit')return term.close();if(s==='clear'){log.textContent='';target=0;return}
-if(s==='play'){target=1+Math.floor(Math.random()*100);msg='Guess my number from 1 to 100.'}else if(target&&/^\d+$/.test(s)){msg=+s<target?'Higher ↑':+s>target?'Lower ↓':'You got it! Type play for another round.';if(+s===target)target=0}
+let input=document.querySelector('#term input');
+function run(s){if(s==="play"){term.close();startRunner();return}if(!term.open){log.textContent='';term.showModal()}if(s==='now'){location.href='now.html';return}if(s==='sky'){scene.click();term.close();return}let msg={help:'contact  Email and profiles\nnow      What I’m up to\nsky      Change the landscape\nwhoami   About Balu\nprojects Jump to my work\nplay     Launch Bug Runner\nclear    Clear screen\nexit     Close terminal',whoami:'I’m Bala Murali Gautham, aka secondstill. I’m based in Kochi, Kerala. I studied AI and data science and worked on Malayalam speech recognition at ARCA AI. I built warehouse software at VNG Foods. Now I’m learning Rust through ArthaSky.'}[s];
+if(s==='contact'){term.close();document.getElementById('contact').focus();document.getElementById('contact').scrollIntoView();return}
+if(s==='projects'){term.close();document.querySelector('#projects').scrollIntoView();return}if(s==='exit')return term.close();if(s==='clear'){log.textContent='';return}
 log.textContent+='$ '+s+'\n'+(msg||'Try help for commands.')+'\n\n';log.scrollTop=log.scrollHeight;input.focus()}
 document.querySelector('form').onsubmit=e=>{e.preventDefault();run(input.value.trim().toLowerCase());input.value=''}
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
@@ -72,7 +71,7 @@ function frame(){
 setInterval(frame,65)
 reduced.onchange=paint
 document.addEventListener('keydown',e=>{
- if(e.key==='/'&&!term.open&&!e.metaKey&&!e.ctrlKey){e.preventDefault();run('help')}
+ if(arcade.hidden&&e.key==='/'&&!term.open&&!e.metaKey&&!e.ctrlKey){e.preventDefault();run('help')}
 })
 chips.onclick=e=>{if(e.target.tagName==='BUTTON')run(e.target.textContent)}
 quote.oninput=()=>{
@@ -83,17 +82,33 @@ quote.oninput=()=>{
 quote.oninput()
 task.onclick=()=>{
  result.hidden=!result.hidden
+ task.setAttribute('aria-expanded',String(!result.hidden))
  task.textContent=result.hidden?'Show sample task':'Reset'
 }
-for(const day of ['Mon','Tue','Wed','Thu','Fri','Sat','Sun']){
- const b=document.createElement('button')
- b.textContent=day
- b.setAttribute('aria-pressed','false')
- b.onclick=()=>{
- b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'))
- days.textContent=week.querySelectorAll('[aria-pressed=true]').length+' / 7 days'
- }
- week.append(b)
- if(['Mon','Wed','Fri'].includes(day))b.click()
+
+function revealCase(){
+ const item=document.getElementById(location.hash.slice(1))
+ if(item && item.tagName==='DETAILS')item.open=true
 }
+window.addEventListener('hashchange',revealCase)
+revealCase()
 new ResizeObserver(paint).observe(sky)
+
+const copyMail = document.getElementById('copyMail')
+let copyTimer
+copyMail.onclick = async () => {
+  const mail = document.getElementById('mail')
+  clearTimeout(copyTimer)
+  try {
+    await navigator.clipboard.writeText(mail.textContent)
+    copyMail.textContent = 'Copied!'
+  } catch {
+    const range = document.createRange()
+    range.selectNodeContents(mail)
+    const selection = window.getSelection()
+    selection.removeAllRanges()
+    selection.addRange(range)
+    copyMail.textContent = 'Selected · copy manually'
+  }
+  copyTimer = setTimeout(() => {copyMail.textContent = 'Copy email'}, 3000)
+}
