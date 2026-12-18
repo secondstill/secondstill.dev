@@ -187,3 +187,63 @@ section.running #sky{width:170%;left:auto;right:0}
   margin: 24px 0;
   opacity: 0.85;
 }
+/* Minimal project layout */
+
+details summary {
+  display: grid;
+  grid-template-columns: 32% 1fr auto;
+  align-items: center;
+  gap: 18px;
+  padding: 24px 0;
+  font-size: 20px;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+details summary:hover {
+  padding-left: 0;
+  color: #c1adff;
+}
+
+details summary span {
+  grid-area: auto;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #bcb9d1;
+}
+
+details summary::after {
+  justify-self: end;
+  font-size: 22px;
+  color: #b9afde;
+}
+
+details .story {
+  margin: 8px 0 36px calc(32% + 18px);
+  max-width: 65ch;
+}
+
+/* Mobile layout */
+
+@media (max-width: 850px) {
+  details summary {
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+  }
+
+  details summary span {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: 15px;
+  }
+
+  details summary::after {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  details .story {
+    margin: 10px 0 30px;
+  }
+}
