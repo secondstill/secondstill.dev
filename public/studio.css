@@ -247,3 +247,10 @@ details .story {
     margin: 10px 0 30px;
   }
 }
+.entry p,
+.story p,
+.now p {
+  text-align: left;
+  text-wrap: pretty;
+  line-height: 1.75;
+}
