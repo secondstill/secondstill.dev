@@ -1,0 +1,63 @@
+/* One centre line for the header, hero, reading area and footer. */
+body {
+  width:100%;
+  --rail:min(92%, 1200px);
+  --inset:calc((100% - var(--rail)) / 2);
+}
+header {padding-inline:var(--inset);background:#100f20f5}
+main,footer {width:var(--rail);margin-inline:auto}
+main.now {max-width:65ch}
+main details > .story, .entry p, .now p {max-width:65ch}
+section[aria-label="Pixel landscape"] {
+  border-radius:0;
+  background:#16132d;
+  box-shadow:none;
+}
+#sky,section.running #sky {
+  width:100%;height:100%;inset:0;display:block;
+}
+article {
+  padding:clamp(94px,8.5vw,128px) var(--inset) clamp(98px,9vw,140px);
+  background:linear-gradient(90deg,
+    #0e0d23a6, #100f27ec var(--inset),
+    #12102bd6 calc(var(--inset) + min(30vw,390px)),
+    transparent calc(50% + min(13vw,155px)));
+}
+article h1 {font-size:clamp(46px,5.6vw,80px)}
+article p {max-width:min(44vw,420px)}
+#controls {right:var(--inset);top:24px}
+#pet {
+  width:clamp(76px,8.4vw,126px);
+  right:auto;left:calc(50% + min(33.12%,432px));translate:-50% 0;
+  bottom:14%;
+}
+#bubble {font-size:12px}
+#arcade {max-width:1440px;margin-inline:auto}
+section.running {background:#13102c}
+section.running::before {content:"";position:absolute;inset:82.5% 0 0;background:#13102c;border-top:5px solid #c3acff;z-index:0}
+#arcade {z-index:1}
+@media(max-width:850px) {
+  header {padding-inline:var(--inset)}
+  #controls {top:16px}
+  article h1 {font-size:clamp(40px,5.6vw,48px)}
+  #pet {width:9.8%}
+}
+@media(max-width:710px) {
+  body {--rail:90%}
+  #sky {inset:auto 0 0;height:330px}
+  section.running #sky {height:100%;inset:0}
+  article {
+    padding:30px var(--inset) 294px;
+    background:linear-gradient(to top,transparent 182px,#16132d 330px);
+  }
+  article h1 {font-size:clamp(36px,9.5vw,54px)}
+  article p {max-width:420px}
+  #pet {left:76%;width:clamp(58px,16%,78px);bottom:74px}
+  #bubble {font-size:11px}
+  #controls {inset:auto 0 10px;justify-content:center}
+}
+@media(max-width:370px){
+  #bubble {padding:7px}
+  header nav {gap:6px}
+  article small {font-size:11px}
+}

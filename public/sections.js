@@ -13,7 +13,7 @@
       row.style.removeProperty('overflow')
     }
     trigger.addEventListener('click', event => {
-      if (event.target.closest('a,button,input') || reduced.matches) return
+      if (event.target.closest('a,button,input') || document.documentElement.classList.contains("quiet") || reduced.matches) return
       event.preventDefault()
       const start = row.getBoundingClientRect().height
       expanding = animation ? !expanding : !row.open
