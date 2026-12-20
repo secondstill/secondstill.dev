@@ -8,7 +8,6 @@ nav a:is([aria-current],:hover,:focus-visible)::after{transform:scaleX(1)}
 #controls{align-items:center}
 #controls button{min-height:36px}
 #controls button[aria-pressed=true]{color:var(--mint);border-color:#94f6d077}
-#sound:disabled{opacity:.55;cursor:default}
 #sky{cursor:crosshair}
 .quiet #sky{cursor:default}
 .quiet #pet svg{transform:scaleY(.86);transform-origin:bottom}

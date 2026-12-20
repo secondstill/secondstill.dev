@@ -25,11 +25,9 @@ function resetFace() {byId('face').removeAttribute('transform')}
 function syncMotion(){
   document.documentElement.classList.toggle('quiet',paused)
   quietButton.textContent=paused?'▶ Resume':'Ⅱ Still'
-  quietButton.title=paused?'Leave Still Mode':'Pause motion and sound'
+  quietButton.title=paused?'Leave Still Mode':'Pause motion'
   quietButton.setAttribute('aria-pressed',String(paused))
   bubble.textContent=paused?'Take a second. Be still.':'play bug runner'
-  if(paused&&interval)sound.click()
-  sound.disabled=paused
   resetFace()
   touch=null
   syncTimer()

@@ -79,11 +79,10 @@ const startRunner = (() => {
     const record=points>best
     best=Math.max(best,points)
     try {localStorage.setItem('secondstill.bug-runner.best',String(best))}catch{}
-    tone(110)
     screen(record?'New best!':reason,points+' points · '+commits+' commits','Run again')
   }
   function jump(){
-    if(y<=0){vy=lift;queued=0;tone(493)}
+    if(y<=0){vy=lift;queued=0}
     else queued=.11
   }
   function tick(dt){
@@ -107,7 +106,7 @@ const startRunner = (() => {
       let gap=Math.abs(a.x-playerX)
       if(a.type==='commit'){
         if(!a.taken&&gap<10&&Math.abs(y+7-a.h)<11){
-          a.taken=true;commits++;points+=25;tone(880);burst(a.x,a.h,palette.g)
+          a.taken=true;commits++;points+=25;burst(a.x,a.h,palette.g)
         }
       }else if(gap<(a.type==='bug'?10:11)&&y<(a.type==='bug'?8:15)){end(a.type);break}
     }

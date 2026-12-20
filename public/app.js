@@ -107,23 +107,6 @@ if(s==='projects'){term.close();document.querySelector('#projects').scrollIntoVi
 log.textContent+='$ '+s+'\n'+(msg||'Try help for commands.')+'\n\n';log.scrollTop=log.scrollHeight;input.focus()}
 document.querySelector('form').onsubmit=e=>{e.preventDefault();run(input.value.trim().toLowerCase());input.value=''}
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-let master,audio,interval,beat=0
-function tone(freq){
- if(!interval)return
- const o=audio.createOscillator(),v=audio.createGain(),t=audio.currentTime
- o.type='triangle';o.frequency.value=freq;o.connect(v);v.connect(master)
- v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(.047,t+.04)
- v.gain.exponentialRampToValueAtTime(.0001,t+1.3);o.start();o.stop(t+1.4)
-}
-sound.onclick=()=>{
- if(interval){clearInterval(interval);interval=null;const old=audio;master.gain.setTargetAtTime(0,old.currentTime,.04);setTimeout(()=>old.close(),220);audio=null}
- else{
- audio=new AudioContext();audio.resume()
- const melody=()=>{if(!document.hidden)tone([220,330,440,494,392,330,294,165,196,294,392,440,330,294,247,165][beat++%16])}
- interval=setInterval(melody,560);melody()
- }
- sound.textContent=interval?'♫ Sound on':'♫ Sound off';sound.setAttribute('aria-pressed',String(!!interval))
-}
 function frame(){
  if(document.hidden||reduced.matches||sky.getBoundingClientRect().bottom<0)return
  let t=performance.now()/1000
