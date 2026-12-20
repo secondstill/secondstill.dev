@@ -51,15 +51,17 @@
 
 <link rel="stylesheet" href="studio.css">
 <link rel="stylesheet" href="sections.css">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#161331">
+<link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="panorama.css">
 </head>
 <body id="top">
 <header><a href="/"><strong><b>&gt;_</b> secondstill<b>.dev</b></strong></a><nav><a href="#projects">Projects</a><a href="#experience">Work</a><a href="#about">About</a><a href="now.html">Now</a><a class="reach" href="#contact">Contact</a></nav></header>
-<section aria-label="Pixel landscape"><canvas width="432" height="160" id="sky"></canvas><article><small>Kochi, Kerala · India &nbsp; · &nbsp; <time></time></small><h1>Hey, I’m Balu<b>.</b></h1><p>I’m a software engineer building offline-first tools. Right now I’m learning Rust by studying how markets change.</p><button class="cta" onclick="run('help')">&gt;_ Open terminal <kbd>/</kbd></button></article>
-<div id="controls"><button id="scene" title="Change landscape">☼ Dusk</button><button id="sound" aria-pressed="false">♫ Sound off</button></div>
-<button id="pet" aria-label="Play Bug Runner"><span id="bubble">play bug runner</span><svg viewBox="0 0 18 18" shape-rendering="crispEdges"><path fill="#ab94ff" d="M3 0h2v2H3zm10 0h2v2h-2zM5 2h2v2h4V2h2v2h2v2h1v3h2v4h-2v-2h-1v3h-2v2h2v2h-5v-2h1v-2H7v2h1v2H3v-2h2v-2H3v-3H2v2H0V9h2V6h1V4h2Z"/><path fill="#15112d" d="M4 6h10v6H4z"/><path stroke="white" fill="none" d="m6 7 2 2-2 2m3-.5h3"/></svg></button><div id="arcade" hidden>
+<section aria-label="Pixel landscape"><canvas width="432" height="160" id="sky" aria-hidden="true"></canvas><article><small>Kochi, Kerala · India &nbsp; · &nbsp; <time></time></small><h1>Hey, I’m Balu<b>.</b></h1><p>I’m a software engineer building offline-first tools. Right now I’m learning Rust by studying how markets change.</p><button class="cta" onclick="run('help')">&gt;_ Open terminal <kbd>/</kbd></button></article>
+<div id="controls"><button id="quiet" aria-pressed="false" title="Pause motion and sound">Ⅱ Still</button><button id="scene" title="Cycle Dusk, Night, Dawn, Day and Evening">☼ Dusk</button><button id="sound" aria-pressed="false">♫ Sound off</button></div>
+<button id="pet" aria-label="Play Bug Runner"><span id="bubble">play bug runner</span><svg viewBox="0 0 18 18" shape-rendering="crispEdges"><path fill="#ab94ff" d="M3 0h2v2H3zm10 0h2v2h-2zM5 2h2v2h4V2h2v2h2v2h1v3h2v4h-2v-2h-1v3h-2v2h2v2h-5v-2h1v-2H7v2h1v2H3v-2h2v-2H3v-3H2v2H0V9h2V6h1V4h2Z"/><path fill="#15112d" d="M4 6h10v6H4z"/><path id="face" stroke="white" fill="none" d="m6 7 2 2-2 2m3-.5h3"/></svg></button><div id="arcade" hidden>
   <canvas id="track" tabindex="0" aria-label="Bug Runner. Jump with Space, up arrow or tap. P pauses. Escape exits."></canvas>
   <div class="hud"><span id="score"></span><div><button id="pauseRun" hidden>Pause</button><button id="quitRun">Exit ×</button></div></div>
   <div id="prompt" aria-live="polite"><h2 id="headline">Bug Runner</h2><div id="tip"></div><button id="go"></button></div>
@@ -81,6 +83,19 @@
       <div>Daily return <strong id="ret">+8%</strong></div>
       <small>Example · Previous close ₹100</small>
     </div>
+    <div class="demo chart">
+      <small>Illustration · Five trading days</small>
+      <h3>Same return. Which week felt riskier?</h3>
+      <svg viewBox="0 0 320 102" id="plot" role="img" aria-label="Two price paths starting at 100 rupees and ending at 104, one steady and one volatile">
+        <path stroke="#514867" d="M10 12H310M10 52H310M10 92H310"/>
+        <path fill="none" stroke="#98f5d5" stroke-width="2" d="M10 52L70 48 130 44 190 44 250 40 310 36"/>
+        <path fill="none" stroke="#bea4ff" stroke-width="2" d="M10 52L70 16 130 84 190 20 250 68 310 36"/>
+        <g id="marker"><path stroke="white" stroke-dasharray="2 3" d="M0 2V100"/><circle r="4" fill="#98f5d5"/><circle r="3" fill="#be9aff"/></g>
+      </svg>
+      <input type="range" min="0" max="5" value="2" id="dayPick" aria-label="Trading day">
+      <output for="dayPick" id="values"></output>
+      <div>Both finish up 4%. Only one drops below the starting price.</div>
+    </div>
     <h3>What I want to test next</h3>
     <p>I want to compare the volatility implied by India VIX with estimates from Nifty 50 returns. I plan to use GARCH(1,1) to model changing volatility, a hidden Markov model to identify market regimes, and the Hurst exponent to look for persistence across time scales.</p>
     <p>The test I care about is whether a label like “high volatility” still makes sense when I change the time window. I want readers to be able to check that for themselves.</p>
@@ -96,9 +111,10 @@
     <p>Someone volunteers for a task, the meeting ends, and the only record of the promise is an hour of audio. I led development of Quincy as my final-year project so teams could turn those conversations into tasks while keeping recordings and documents on their own network.</p>
     <p>Whisper transcribes the meeting locally. Mistral extracts action items from the transcript. I used LangGraph and LangChain to pass the meeting context between these steps. A FastAPI backend connects the React workspace to PostgreSQL.</p>
     <div class="demo">
+      <small>Simulation · Meeting to task</small>
       <div>“Balu, send the slides by Friday.”</div>
-      <button id="task" aria-controls="result" aria-expanded="false">Show sample task</button>
-      <div id="result" hidden>☐ Send the slides · Balu · Friday</div>
+      <button id="task" aria-controls="result" aria-expanded="false">Extract task</button>
+      <div id="result" hidden><small>To do · Balu · Friday</small><strong>Send the slides</strong><button id="doneTask">Mark done</button></div>
     </div>
     <h3>Finding the context behind a task</h3>
     <p>I also built a search pipeline for the team’s documents. It compares a question with indexed passages using vector embeddings, then gives the closest matches to the local model as context for its answer.</p>
@@ -115,7 +131,7 @@
   </div>
 </details>
 <details id="arca-ai" class="work">
-<summary>Arca AI<span>AI Engineer Intern · May–Nov 2025 · Zelda</span></summary>  
+  <summary>Arca AI<span>AI Engineer Intern · May–Nov 2025 · Zelda</span></summary>
   <div class="story">
     <p>I worked on Malayalam speech recognition in hospital consultations, filtering background noise and checking transcripts against clinical notes. I also built <strong>Zelda</strong>, an internal voice assistant that ran Whisper and Llama 3.2 locally.</p>
   </div>
@@ -151,6 +167,6 @@
 </main>
 <footer><a href="https://github.com/secondstill">GitHub</a><button onclick="run('play')">Play Bug Runner</button><a href="#top">Back to top</a></footer>
 <dialog id="term"><div class="row"><b>secondstill ~</b><button onclick="term.close()">close ×</button></div><pre id="log"></pre><div id="chips"><button>whoami</button><button>contact</button><button>projects</button><button>play</button><button>sky</button><button>now</button><button>help</button></div><form><b>$ </b><input autofocus placeholder="type help" aria-label="Terminal command" autocomplete="off"></form></dialog>
-<script src="app.js"></script><script src="runner.js"></script>
+<script src="app.js"></script><script src="runner.js"></script><script src="world.js"></script>
 <script src="sections.js"></script>
 </body></html>
